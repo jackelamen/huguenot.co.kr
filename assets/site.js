@@ -1,8 +1,7 @@
-// Huguenot Healthcare site: language toggle, mobile menu, gentle reveal.
+// Huguenot Healthcare site: language toggle and mobile menu.
 (function () {
   var root = document.documentElement;
   var KEY = 'hh-lang';
-  root.classList.add('js');
 
   function initialLang() {
     var q = new URLSearchParams(location.search).get('lang');
@@ -29,24 +28,14 @@
     document.querySelectorAll('.lang-toggle button').forEach(function (b) {
       b.addEventListener('click', function () { setLang(b.dataset.lang); });
     });
-
     var btn = document.querySelector('.menu-btn');
     var nav = document.querySelector('.nav');
     if (btn && nav) {
       btn.addEventListener('click', function () {
-        var open = nav.classList.toggle('open');
-        btn.setAttribute('aria-expanded', String(open));
+        btn.setAttribute('aria-expanded', String(nav.classList.toggle('open')));
       });
     }
-
     var y = document.getElementById('y');
     if (y) y.textContent = new Date().getFullYear();
-
-    var els = document.querySelectorAll('.reveal');
-    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    els.forEach(function (e) { io.observe(e); });
   });
 })();
