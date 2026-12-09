@@ -1,4 +1,4 @@
-// Huguenot Healthcare site: language, menu, header, reveals and the three scroll sequences.
+// Huguenot Healthcare site: language, menu, header, reveals and the scroll sequences.
 (function () {
   var root = document.documentElement;
   var KEY = 'hh-lang';
@@ -122,6 +122,16 @@
           var visible = Array.prototype.filter.call(ws, function (w) { return w.offsetParent !== null; });
           var lit = Math.round(p * 1.15 * visible.length);
           visible.forEach(function (w, i) { w.classList.toggle('lit', reduce || i < lit); });
+        }
+        if (sec.classList.contains('op-track')) {
+          var steps = sec.querySelectorAll('.op-steps li');
+          var fig = sec.querySelector('.op-fig');
+          var n = steps.length;
+          var k = reduce ? n : Math.min(n, Math.floor(p * n * 1.08) + 1);
+          steps.forEach(function (li, i) { li.classList.toggle('on', i === k - 1); li.classList.toggle('done', i < k - 1); });
+          if (fig) for (var j = 1; j <= n; j++) fig.classList.toggle('s' + j, j <= k);
+          var c = sec.querySelector('.op-stage .count');
+          if (c) c.textContent = k + ' / ' + n;
         }
         if (sec.classList.contains('route')) {
           var lis = sec.querySelectorAll('.nodes li');
