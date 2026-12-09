@@ -8,7 +8,7 @@ Website for Huguenot Healthcare (위그노 헬스케어).
 
 - Pages: `index.html` (Home), `about.html`, `services.html` (What we do), `contact.html`. Vercel `cleanUrls` serves them as `/`, `/about`, `/services`, `/contact`.
 - Shared styles and script: `assets/site.css`, `assets/site.js`. Plain HTML/CSS/JS, no build step.
-- Korean and English: every piece of copy exists twice, as `lang="ko"` and `lang="en"` elements. The KO/EN toggle in the header shows one language (remembered in the browser; `?lang=en` or `?lang=ko` also works). Default follows the browser language, falling back to Korean.
+- Korean and English: every piece of copy exists twice, as `lang="ko"` and `lang="en"` elements. The KO/EN toggle in the header shows one language (remembered in the browser; `?lang=en` or `?lang=ko` also works). Korean is the default; English shows only when chosen.
 - Placeholders are styled with a dashed gold border (`.placeholder`, `.placeholder-inline`) and marked with `PLACEHOLDER` comments so they are easy to find.
 
 ### Before launch

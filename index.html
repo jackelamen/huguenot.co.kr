@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/site.js"></script>
 </head>
-<body>
+<body class="has-hero">
 <div class="preview-bar"><span lang="en">Preview draft for internal review. Not the final site.</span><span lang="ko">내부 검토용 미리보기입니다. 최종 사이트가 아닙니다.</span></div>
 <header class="site-header">
   <div class="wrap">
@@ -32,10 +32,10 @@
     </a>
     <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
     <nav class="nav" id="nav" aria-label="Main">
-      <a href="/" aria-current="page"><span lang="en">Home</span><span lang="ko">홈</span></a>
       <a href="/about"><span lang="en">About</span><span lang="ko">회사 소개</span></a>
       <a href="/services"><span lang="en">What we do</span><span lang="ko">사업 영역</span></a>
-      <a href="/contact"><span lang="en">Contact</span><span lang="ko">문의</span></a>
+      <a href="/#faq"><span lang="en">FAQ</span><span lang="ko">자주 묻는 질문</span></a>
+      <a class="nav-cta" href="/contact"><span lang="en">Talk to us</span><span lang="ko">공급 상담</span></a>
       <div class="lang-toggle" role="group" aria-label="Language">
         <button type="button" data-lang="ko" aria-pressed="true">KO</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -48,61 +48,251 @@
 <section class="hero">
   <div class="wrap">
     <div>
-      <p class="kicker"><span lang="en">Pharmaceutical wholesale for psychiatric clinics</span><span lang="ko">정신건강의학과 의원 전문 의약품 도매</span></p>
-      <h1><span lang="en">Delivering More<br>Than Medicine.</span><span lang="ko">의약품,<br>그 이상을 전합니다.</span></h1>
-      <p class="lead"><span lang="en">We supply prescription medicines to psychiatric clinics and handle the ordering, delivery, returns and paperwork that come with them.</span><span lang="ko">정신건강의학과 의원에 전문의약품을 공급하고, 주문부터 배송, 반품, 정산 서류까지 함께 처리합니다.</span></p>
+      <p class="kicker"><span lang="en">Pharmaceutical wholesale for psychiatric clinics</span><span lang="ko">정신건강의학과 전문 의약품 도매</span></p>
+      <h1><span lang="en"><span class="ln">Delivering More</span><br><span class="ln">Than Medicine.</span></span><span lang="ko"><span class="ln">의약품,</span><br><span class="ln">그 이상을 전합니다.</span></span></h1>
+      <p class="lead"><span lang="en">We supply prescription medicines to psychiatric clinics, and we take care of the ordering, delivery, shortages, returns and settlement that happen outside the consulting room.</span><span lang="ko">정신건강의학과 의원에 전문의약품을 공급합니다. 주문, 배송, 품절, 반품, 정산까지 진료실 밖의 일은 저희가 챙깁니다.</span></p>
       <div class="actions">
-        <a class="btn btn-cream" href="/contact"><span lang="en">Contact us</span><span lang="ko">문의하기</span></a>
-        <a class="link-quiet" href="/services"><span lang="en">What we do</span><span lang="ko">사업 영역 보기</span></a>
+        <a class="btn btn-cream" href="/contact"><span lang="en">Talk to us about supply</span><span lang="ko">공급 상담 요청</span> <span class="arr">&rarr;</span></a>
+        <a class="link-line" href="#what"><span lang="en">See how we work</span><span lang="ko">어떻게 일하는지 보기</span></a>
       </div>
     </div>
     <svg class="hero-mark" viewBox="0 0 297 477" role="img" aria-label="Huguenot Healthcare"><path d="M144.8,449.48c-.12.81-2.08,10.54-2.39,9.84-.38-.88-2.29-8.17-2.35-9.3l-.72-12.14-.83-49.26c-.26-15.53-.45-29.81-.47-46.21l-11.78-1.79c-16.47-2.51-31.98-7.72-44.96-17.8-16.02-12.44-24.26-31.37-22.03-51.4,4.25-38.2,38.59-58.78,75.74-55.12.51-20.67-1.57-39.99-1.12-59.91-20.97-19.75-39.75-43.91-36.73-73.36,1.83-17.84,9.14-33.91,20.01-47.81,4.53-5.78,9.26-11.58,16.97-13.09,2.86-.17,7.05,3.35,9.17,5.54,11.47,11.83,19.01,26.69,20.65,43.23,1.97,19.88-10.2,32.87-10.61,38.88l-1.09,16.25c-.62,9.22-.27,18.43-.17,27.5,14.53,10.22,28.57,19.26,41.51,30.86,6.22,5.57,11.81,11.39,17.57,17.48,6.42,6.79,11.54,14.55,16.11,22.83,17.8,32.22,10.62,73.87-18.55,96.16-17.51,13.38-38.54,19.54-60.55,20.9l-.98,9.32-.7,46.52-1.33,46.37-.39,5.53ZM144.33,77.9c7.79,1.55,9.36,13.82,8.86,24.58,10.6-18.54,3.24-43.63-11.41-59.22-3.8-4.05-8.94-8.31-14.75-8.04-13.67.63-35.05,41.72-14.69,77.42,5.56,9.74,12.47,17.68,20.51,25.69.16-9.29.4-17.48-.18-26.23l-.73-11.13c-.79-11.97,3.32-24.88,12.39-23.07ZM147.03,112.21l-1.56-8.71c-.21-1.2-3.37-3.34-3.97-2.31-.99,1.71-2.52,5.16-2.51,6.8l.11,16.19c3.33-3.44,6.31-6.74,7.92-11.97ZM143.44,129.46c1.9-4.6,2.56-6.3,3.48-10.74l-7.13,7.84,3.65,2.9ZM149.14,251.61l-.62,46.92-.54,34.63c38.32-2.45,61.29-29.04,64.67-66.67,1.93-21.51-9.72-43.8-24.17-60.05-6.73-7.57-13.61-14.95-21.35-21.44l-15.87-13.3-.74,27.85c-.18,6.8-.55,13.29-.45,20.49,17.58,7.95,30.85,23.35,32.85,42.83,1.74,16.96-6.38,34.42-22.01,41.33,13.95-13.72,17.09-31.22,9.96-48.97-4.86-8.23-12.05-14.4-20.68-18.64l-1.04,15.01ZM137.01,333.08l-.53-47.49-.67-44.54-1.03-8.08c-17.7-.93-32.03,2.39-43.57,16.38-8.01,9.72-10.37,22.54-8.77,35.07,3.63,28.34,26.23,47.03,54.56,48.65Z"/></svg>
   </div>
+  <span class="scroll-cue" aria-hidden="true"></span>
 </section>
 
-<section class="block">
-  <div class="wrap split">
-    <h2><span lang="en">What we supply and how it reaches you.</span><span lang="ko">무엇을 공급하고,<br>어떻게 전하는가.</span></h2>
-    <div class="rows">
-      <div class="row"><h3><span lang="en">Medicines</span><span lang="ko">공급 품목</span></h3><p><span lang="en">Prescription medicines used in psychiatry, including antidepressants, antipsychotics, ADHD medicines and sleep medicines.</span><span lang="ko">항우울제, 항정신병약, ADHD 치료제, 수면 관련 치료제 등 정신건강의학과 전문의약품.</span></p></div>
-      <div class="row"><h3><span lang="en">Delivery</span><span lang="ko">배송</span></h3><p><span lang="en">Orders ship from a contracted pharmaceutical warehouse on a set schedule. Urgent orders go by direct delivery, and refrigerated products travel in cold chain.</span><span lang="ko">계약된 의약품 물류창고에서 정해진 일정에 따라 출고합니다. 긴급 주문은 직배송하고, 냉장 의약품은 콜드체인으로 배송합니다.</span></p></div>
-      <div class="row"><h3><span lang="en">Shortages</span><span lang="ko">품절 대응</span></h3><p><span lang="en">If a product is short, we tell you before dispatch, send what is in stock and ship the rest when it arrives.</span><span lang="ko">품절이나 공급 지연이 생기면 출고 전에 알려드리고, 있는 수량을 먼저 보낸 뒤 나머지는 입고되는 대로 보내드립니다.</span></p></div>
-      <div class="row"><h3><span lang="en">Returns and recalls</span><span lang="ko">반품 및 회수</span></h3><p><span lang="en">We arrange collection for returns. When a manufacturer recalls a product, we notify every clinic we supplied it to.</span><span lang="ko">반품은 회수 일정을 잡아 처리합니다. 제약사가 회수를 결정하면 해당 품목을 공급한 모든 거래처에 안내합니다.</span></p></div>
+<section class="statement" data-pin id="why">
+  <div class="pin">
+    <div class="wrap">
+      <p class="eyebrow"><span lang="en">Why we exist</span><span lang="ko">왜 위그노인가</span></p>
+      <p class="big" lang="ko">원장님은 의사이면서 병원을 운영하는 경영자입니다. 품절 안내, 늦어진 배송, 바뀐 약가, 반품 서류까지 진료 외의 일이 매일 쌓입니다. 위그노는 그 일을 덜어 드리기 위해 시작했습니다. 원장님은 진료에 집중하세요.</p>
+      <p class="big" lang="en">Running a clinic makes you a doctor and a business owner at once. Shortage notices, late deliveries, price changes and return paperwork pile up every day. We started Huguenot to take that work off your desk, so you can focus on your patients.</p>
     </div>
   </div>
 </section>
 
-<section class="block mist">
+<section class="chapter what mist" id="what">
   <div class="wrap">
-    <h2><span lang="en">From order to settlement.</span><span lang="ko">주문에서 정산까지.</span></h2>
-    <ol class="path">
-      <li><h3><span lang="en">Order</span><span lang="ko">주문</span></h3><p><span lang="en">You order by product and quantity.</span><span lang="ko">품목과 수량으로 주문합니다.</span></p></li>
-      <li><h3><span lang="en">Stock check</span><span lang="ko">재고 확인</span></h3><p><span lang="en">We confirm what is available and when.</span><span lang="ko">공급 가능 수량과 일정을 확인합니다.</span></p></li>
-      <li><h3><span lang="en">Dispatch</span><span lang="ko">출고</span></h3><p><span lang="en">The warehouse picks and ships your order.</span><span lang="ko">물류창고에서 피킹 후 출고합니다.</span></p></li>
-      <li><h3><span lang="en">Delivery</span><span lang="ko">배송</span></h3><p><span lang="en">Scheduled, urgent or cold chain.</span><span lang="ko">정기, 긴급, 콜드체인 배송.</span></p></li>
-      <li><h3><span lang="en">Paperwork</span><span lang="ko">서류</span></h3><p><span lang="en">Statements and tax invoices.</span><span lang="ko">거래명세서와 세금계산서.</span></p></li>
-      <li><h3><span lang="en">Settlement</span><span lang="ko">정산</span></h3><p><span lang="en">We close each month against what was supplied and paid.</span><span lang="ko">공급과 결제 내역을 월별로 마감합니다.</span></p></li>
+    <p class="eyebrow" data-reveal><span lang="en">What we do</span><span lang="ko">하는 일</span></p>
+    <h2 data-reveal="2"><span lang="en">Everything it takes to get medicine to your clinic.</span><span lang="ko">약이 의원에 도착하기까지,<br>모든 과정을 맡습니다.</span></h2>
+    <div class="grid">
+      <div>
+        <div class="stage" aria-hidden="true">
+        <div class="scene on"><svg viewBox="0 0 320 320" class="draw" aria-hidden="true">
+  <path pathLength="1" d="M80 160 L190 160 L190 260 L80 260 Z"/>
+  <path pathLength="1" d="M80 160 L125 128 L235 128 L190 160"/>
+  <path pathLength="1" d="M190 160 L235 128 L235 228 L190 260"/>
+  <path pathLength="1" d="M98 200 H170 M98 218 H150"/>
+  <rect pathLength="1" x="40" y="62" width="104" height="58" rx="10"/>
+  <circle pathLength="1" cx="66" cy="91" r="11"/><circle pathLength="1" cx="92" cy="91" r="11"/><circle pathLength="1" cx="118" cy="91" r="11"/>
+  <g transform="rotate(-35 252 214)"><rect pathLength="1" x="218" y="200" width="70" height="28" rx="14"/><path pathLength="1" d="M253 200 V228"/></g>
+  <circle class="glow-dot" cx="262" cy="90" r="4"/>
+</svg></div>
+        <div class="scene"><svg viewBox="0 0 320 320" class="draw" aria-hidden="true">
+  <path pathLength="1" d="M24 244 H296"/>
+  <path pathLength="1" d="M36 244 V172 L78 146 L120 172 V244"/>
+  <rect pathLength="1" x="62" y="200" width="32" height="44"/>
+  <path pathLength="1" d="M214 244 V158 H290 V244"/>
+  <path pathLength="1" d="M252 176 V204 M238 190 H266"/>
+  <rect pathLength="1" x="236" y="216" width="32" height="28"/>
+  <g class="truck">
+    <rect pathLength="1" x="128" y="204" width="50" height="30" rx="3"/>
+    <path pathLength="1" d="M178 212 H194 L204 224 V234 H178"/>
+    <circle pathLength="1" cx="143" cy="238" r="7"/><circle pathLength="1" cx="192" cy="238" r="7"/>
+    <path pathLength="1" d="M153 212 V226 M146 219 H160 M148 214 L158 224 M158 214 L148 224"/>
+  </g>
+  <path pathLength="1" class="soft" d="M126 120 C160 96 190 96 222 118" stroke-dasharray="2 6"/>
+</svg></div>
+        <div class="scene"><svg viewBox="0 0 320 320" class="draw" aria-hidden="true">
+  <g class="now"><rect pathLength="1" x="40" y="96" width="30" height="30" rx="4"/><rect pathLength="1" x="82" y="96" width="30" height="30" rx="4"/><rect pathLength="1" x="124" y="96" width="30" height="30" rx="4"/><rect pathLength="1" x="166" y="96" width="30" height="30" rx="4"/><rect pathLength="1" x="208" y="96" width="30" height="30" rx="4"/><rect pathLength="1" x="250" y="96" width="30" height="30" rx="4"/><path pathLength="1" d="M40 146 H286"/></g>
+  <text x="40" y="84" lang="ko">지금 출고</text><text x="40" y="84" lang="en">Ships now</text>
+  <g class="later" stroke-dasharray="4 4"><rect pathLength="1" x="40" y="206" width="30" height="30" rx="4"/><rect pathLength="1" x="82" y="206" width="30" height="30" rx="4"/><rect pathLength="1" x="124" y="206" width="30" height="30" rx="4"/><rect pathLength="1" x="166" y="206" width="30" height="30" rx="4"/></g>
+  <text x="40" y="194" lang="ko">입고 후 출고</text><text x="40" y="194" lang="en">Ships on arrival</text>
+  <circle pathLength="1" cx="236" cy="221" r="17"/><path pathLength="1" d="M236 211 V221 L244 227"/>
+</svg></div>
+        <div class="scene"><svg viewBox="0 0 320 320" class="draw" aria-hidden="true">
+  <g class="spin"><path pathLength="1" d="M160 64 A96 96 0 1 1 74 206"/><path pathLength="1" d="M60 190 L74 208 L92 196"/></g>
+  <path pathLength="1" d="M122 150 L160 132 L198 150 L198 196 L160 214 L122 196 Z"/>
+  <path pathLength="1" d="M122 150 L160 168 L198 150 M160 168 V214"/>
+  <circle class="glow-dot" cx="160" cy="64" r="4"/>
+</svg></div>
+        <div class="scene"><svg viewBox="0 0 320 320" class="draw" aria-hidden="true">
+  <rect pathLength="1" x="150" y="70" width="110" height="130" rx="8" class="soft"/>
+  <path pathLength="1" d="M150 98 H260" class="soft"/>
+  <rect pathLength="1" x="70" y="104" width="130" height="160" rx="8"/>
+  <path pathLength="1" d="M92 136 H178 M92 158 H178 M92 180 H150 M92 222 H120"/>
+  <path pathLength="1" d="M138 222 L152 236 L180 206"/>
+  <circle class="glow-dot" cx="180" cy="206" r="4"/>
+</svg></div>
+          <span class="scene-label">Huguenot Healthcare</span>
+          <span class="count">1 / 5</span>
+        </div>
+      </div>
+      <div class="chapters">
+        <article class="chap" data-i="0">
+          <div class="mobile-scene draw-on-view"><svg viewBox="0 0 320 320" class="draw" aria-hidden="true">
+  <path pathLength="1" d="M80 160 L190 160 L190 260 L80 260 Z"/>
+  <path pathLength="1" d="M80 160 L125 128 L235 128 L190 160"/>
+  <path pathLength="1" d="M190 160 L235 128 L235 228 L190 260"/>
+  <path pathLength="1" d="M98 200 H170 M98 218 H150"/>
+  <rect pathLength="1" x="40" y="62" width="104" height="58" rx="10"/>
+  <circle pathLength="1" cx="66" cy="91" r="11"/><circle pathLength="1" cx="92" cy="91" r="11"/><circle pathLength="1" cx="118" cy="91" r="11"/>
+  <g transform="rotate(-35 252 214)"><rect pathLength="1" x="218" y="200" width="70" height="28" rx="14"/><path pathLength="1" d="M253 200 V228"/></g>
+  <circle class="glow-dot" cx="262" cy="90" r="4"/>
+</svg></div>
+          <span class="n">01</span>
+          <h3><span lang="en">Medicines</span><span lang="ko">공급 품목</span></h3>
+          <p><span lang="en">Prescription medicines used in psychiatry, including antidepressants, antipsychotics, ADHD medicines and sleep medicines.</span><span lang="ko">항우울제, 항정신병약, ADHD 치료제, 수면 관련 치료제 등 정신건강의학과에서 쓰는 전문의약품을 공급합니다.</span></p>
+        </article>
+        <article class="chap" data-i="1">
+          <div class="mobile-scene draw-on-view"><svg viewBox="0 0 320 320" class="draw" aria-hidden="true">
+  <path pathLength="1" d="M24 244 H296"/>
+  <path pathLength="1" d="M36 244 V172 L78 146 L120 172 V244"/>
+  <rect pathLength="1" x="62" y="200" width="32" height="44"/>
+  <path pathLength="1" d="M214 244 V158 H290 V244"/>
+  <path pathLength="1" d="M252 176 V204 M238 190 H266"/>
+  <rect pathLength="1" x="236" y="216" width="32" height="28"/>
+  <g class="truck">
+    <rect pathLength="1" x="128" y="204" width="50" height="30" rx="3"/>
+    <path pathLength="1" d="M178 212 H194 L204 224 V234 H178"/>
+    <circle pathLength="1" cx="143" cy="238" r="7"/><circle pathLength="1" cx="192" cy="238" r="7"/>
+    <path pathLength="1" d="M153 212 V226 M146 219 H160 M148 214 L158 224 M158 214 L148 224"/>
+  </g>
+  <path pathLength="1" class="soft" d="M126 120 C160 96 190 96 222 118" stroke-dasharray="2 6"/>
+</svg></div>
+          <span class="n">02</span>
+          <h3><span lang="en">Delivery</span><span lang="ko">배송</span></h3>
+          <p><span lang="en">Orders leave a contracted pharmaceutical warehouse on a set schedule. Urgent orders go by direct delivery, and refrigerated medicines travel in cold chain.</span><span lang="ko">계약된 의약품 물류창고에서 정해진 일정에 출고합니다. 긴급 주문은 직배송으로, 냉장 의약품은 콜드체인으로 보냅니다.</span></p>
+        </article>
+        <article class="chap" data-i="2">
+          <div class="mobile-scene draw-on-view"><svg viewBox="0 0 320 320" class="draw" aria-hidden="true">
+  <g class="now"><rect pathLength="1" x="40" y="96" width="30" height="30" rx="4"/><rect pathLength="1" x="82" y="96" width="30" height="30" rx="4"/><rect pathLength="1" x="124" y="96" width="30" height="30" rx="4"/><rect pathLength="1" x="166" y="96" width="30" height="30" rx="4"/><rect pathLength="1" x="208" y="96" width="30" height="30" rx="4"/><rect pathLength="1" x="250" y="96" width="30" height="30" rx="4"/><path pathLength="1" d="M40 146 H286"/></g>
+  <text x="40" y="84" lang="ko">지금 출고</text><text x="40" y="84" lang="en">Ships now</text>
+  <g class="later" stroke-dasharray="4 4"><rect pathLength="1" x="40" y="206" width="30" height="30" rx="4"/><rect pathLength="1" x="82" y="206" width="30" height="30" rx="4"/><rect pathLength="1" x="124" y="206" width="30" height="30" rx="4"/><rect pathLength="1" x="166" y="206" width="30" height="30" rx="4"/></g>
+  <text x="40" y="194" lang="ko">입고 후 출고</text><text x="40" y="194" lang="en">Ships on arrival</text>
+  <circle pathLength="1" cx="236" cy="221" r="17"/><path pathLength="1" d="M236 211 V221 L244 227"/>
+</svg></div>
+          <span class="n">03</span>
+          <h3><span lang="en">Shortages</span><span lang="ko">품절 대응</span></h3>
+          <p><span lang="en">If a product runs short, we tell you before dispatch. We send what is in stock and ship the rest as soon as it arrives.</span><span lang="ko">품절이나 공급 지연이 생기면 출고 전에 먼저 알려 드립니다. 있는 수량부터 보내고, 나머지는 입고되는 대로 보냅니다.</span></p>
+        </article>
+        <article class="chap" data-i="3">
+          <div class="mobile-scene draw-on-view"><svg viewBox="0 0 320 320" class="draw" aria-hidden="true">
+  <g class="spin"><path pathLength="1" d="M160 64 A96 96 0 1 1 74 206"/><path pathLength="1" d="M60 190 L74 208 L92 196"/></g>
+  <path pathLength="1" d="M122 150 L160 132 L198 150 L198 196 L160 214 L122 196 Z"/>
+  <path pathLength="1" d="M122 150 L160 168 L198 150 M160 168 V214"/>
+  <circle class="glow-dot" cx="160" cy="64" r="4"/>
+</svg></div>
+          <span class="n">04</span>
+          <h3><span lang="en">Returns and recalls</span><span lang="ko">반품과 회수</span></h3>
+          <p><span lang="en">We schedule collection for returns. When a manufacturer recalls a product, we notify every clinic we supplied it to.</span><span lang="ko">반품은 회수 일정을 잡아 처리합니다. 제약사 회수가 결정되면 그 품목을 공급받은 모든 의원에 안내합니다.</span></p>
+        </article>
+        <article class="chap" data-i="4">
+          <div class="mobile-scene draw-on-view"><svg viewBox="0 0 320 320" class="draw" aria-hidden="true">
+  <rect pathLength="1" x="150" y="70" width="110" height="130" rx="8" class="soft"/>
+  <path pathLength="1" d="M150 98 H260" class="soft"/>
+  <rect pathLength="1" x="70" y="104" width="130" height="160" rx="8"/>
+  <path pathLength="1" d="M92 136 H178 M92 158 H178 M92 180 H150 M92 222 H120"/>
+  <path pathLength="1" d="M138 222 L152 236 L180 206"/>
+  <circle class="glow-dot" cx="180" cy="206" r="4"/>
+</svg></div>
+          <span class="n">05</span>
+          <h3><span lang="en">Settlement</span><span lang="ko">정산</span></h3>
+          <p><span lang="en">Accurate statements and tax invoices, advance notice when a drug price changes, and a monthly close of what was supplied and paid.</span><span lang="ko">거래명세서와 세금계산서를 정확하게 발행하고, 약가가 바뀌면 미리 안내합니다. 공급과 결제 내역은 매월 마감합니다.</span></p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter dark route" data-pin id="how">
+  <div class="pin">
+    <div class="wrap">
+      <p class="eyebrow"><span lang="en">How it works</span><span lang="ko">일하는 방식</span></p>
+      <h2><span lang="en">One order, from request to settlement.</span><span lang="ko">주문 한 건이 정산되기까지.</span></h2>
+      <div class="track" aria-hidden="true"><span class="fill"></span><span class="parcel"></span></div>
+      <ol class="nodes">
+        <li><span class="k">01</span><h4><span lang="en">Order</span><span lang="ko">주문</span></h4><p><span lang="en">Tell us the products and quantities you need.</span><span lang="ko">필요한 품목과 수량을 알려 주세요.</span></p></li>
+        <li><span class="k">02</span><h4><span lang="en">Stock check</span><span lang="ko">재고 확인</span></h4><p><span lang="en">We confirm what is available and the dispatch date.</span><span lang="ko">공급 가능 수량과 출고일을 확인해 안내합니다.</span></p></li>
+        <li><span class="k">03</span><h4><span lang="en">Dispatch</span><span lang="ko">출고</span></h4><p><span lang="en">The contracted warehouse picks and ships your order.</span><span lang="ko">계약된 물류창고에서 피킹해 출고합니다.</span></p></li>
+        <li><span class="k">04</span><h4><span lang="en">Delivery</span><span lang="ko">배송</span></h4><p><span lang="en">Scheduled, urgent direct or refrigerated cold chain.</span><span lang="ko">정기 배송, 긴급 직배송, 냉장 콜드체인.</span></p></li>
+        <li><span class="k">05</span><h4><span lang="en">Paperwork</span><span lang="ko">서류</span></h4><p><span lang="en">We issue the statement and tax invoice.</span><span lang="ko">거래명세서와 세금계산서를 발행합니다.</span></p></li>
+        <li><span class="k">06</span><h4><span lang="en">Settlement</span><span lang="ko">정산</span></h4><p><span lang="en">We close supply and payment records every month.</span><span lang="ko">공급과 결제 내역을 매월 마감합니다.</span></p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="chapter people">
+  <div class="wrap grid">
+    <div data-reveal>
+      <div class="bignum"><span data-count="13">13</span><small><span lang="en">years</span><span lang="ko">년</span></small></div>
+      <p class="bignum-cap"><span lang="en">One of our founders spent 13 years in CNS pharmaceutical sales at a global drug company.</span><span lang="ko">공동 운영진 한 명이 글로벌 제약사에서 CNS 의약품 영업을 한 시간입니다.</span></p>
+    </div>
+    <div>
+      <p class="eyebrow" data-reveal><span lang="en">Who we are</span><span lang="ko">사람</span></p>
+      <h2 data-reveal="2"><span lang="en">Run by people who know psychiatry.</span><span lang="ko">정신건강의학과를 오래 알아 온 사람들이 운영합니다.</span></h2>
+      <div class="prose" data-reveal="3" style="margin-top:1.6rem">
+        <p lang="ko">위그노 헬스케어는 새로 시작한 도매상이지만, 운영진은 이 분야가 처음이 아닙니다. 종합병원과 개원가의 정신건강의학과 의료진과 오랫동안 일하며 신뢰를 쌓아 왔습니다.</p>
+        <p lang="en">Huguenot Healthcare is a new wholesaler, but our founders are not new to this field. They have worked with psychiatrists in hospitals and private practice for years.</p>
+        <p lang="ko">주문, 재고, 정산과 법정 보고는 <strong>의약품 도매 운영 전문 인력</strong>이 맡습니다.</p>
+        <p lang="en">Ordering, stock, settlement and regulatory reporting are handled by <strong>dedicated wholesale operations staff</strong>.</p>
+        <p style="margin-top:2rem"><a class="btn btn-navy" href="/about"><span lang="en">About us</span><span lang="ko">회사 소개</span> <span class="arr">&rarr;</span></a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="chapter abyss trust">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal><span lang="en">Compliance</span><span lang="ko">준법과 관리</span></p>
+    <h2 data-reveal="2"><span lang="en">Psychotropic medicines call for strict handling.</span><span lang="ko">향정신성의약품을 다루는 일에는<br>엄격한 기준이 필요합니다.</span></h2>
+    <div class="list">
+      <div class="item draw-on-view"><svg viewBox="0 0 48 48" class="draw" aria-hidden="true"><path pathLength="1" d="M12 6 H30 L38 14 V42 H12 Z"/><path pathLength="1" d="M30 6 V14 H38 M18 24 H32 M18 31 H32"/></svg><h3><span lang="en">Supply reporting</span><span lang="ko">공급내역 보고</span></h3><p><span lang="en">We report every supply to the Korea Pharmaceutical Information Service (KPIS) and correct any error we find.</span><span lang="ko">모든 공급내역을 의약품관리종합정보센터(KPIS)에 보고하고, 오류가 발견되면 정정합니다.</span></p></div>
+      <div class="item draw-on-view"><svg viewBox="0 0 48 48" class="draw" aria-hidden="true"><path pathLength="1" d="M24 5 L39 11 V23 C39 32 32 39 24 43 C16 39 9 32 9 23 V11 Z"/><rect pathLength="1" x="16" y="20" width="16" height="8" rx="4" transform="rotate(-35 24 24)"/></svg><h3><span lang="en">Controlled substances</span><span lang="ko">마약류 관리</span></h3><p><span lang="en">Receipts, dispatches and returns of psychotropic medicines are reported to NIMS and checked against our own records.</span><span lang="ko">향정신성의약품의 입고, 출고, 반품을 마약류통합관리시스템(NIMS)에 보고하고 내부 기록과 대조합니다.</span></p></div>
+      <div class="item draw-on-view"><svg viewBox="0 0 48 48" class="draw" aria-hidden="true"><path pathLength="1" d="M24 5 V43 M7.5 14.5 L40.5 33.5 M7.5 33.5 L40.5 14.5 M19 9 L24 13 L29 9 M19 39 L24 35 L29 39"/></svg><h3><span lang="en">Cold chain</span><span lang="ko">콜드체인</span></h3><p><span lang="en">Refrigerated medicines stay at the required temperature from the warehouse to your clinic.</span><span lang="ko">냉장 의약품은 창고에서 의원까지 지정 온도를 유지합니다.</span></p></div>
+      <div class="item draw-on-view"><svg viewBox="0 0 48 48" class="draw" aria-hidden="true"><rect pathLength="1" x="5" y="11" width="38" height="26" rx="4"/><circle pathLength="1" cx="16" cy="23" r="5"/><path pathLength="1" d="M26 20 H37 M26 27 H34"/></svg><h3><span lang="en">Account checks</span><span lang="ko">거래처 확인</span></h3><p><span lang="en">Before the first order we confirm the required documents, including the business registration and institution number.</span><span lang="ko">첫 거래 전에 사업자등록증과 요양기관번호 등 필수 서류를 확인합니다.</span></p></div>
+    </div>
+    <p class="law" data-reveal><span lang="en">We operate under the Pharmaceutical Affairs Act, the Medical Service Act and the Act on the Control of Narcotics.</span><span lang="ko">약사법, 의료법, 마약류 관리에 관한 법률을 준수합니다.</span></p>
+  </div>
+</section>
+
+<section class="chapter mist start">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal><span lang="en">Getting started</span><span lang="ko">거래 시작</span></p>
+    <h2 data-reveal="2"><span lang="en">Starting takes three steps.</span><span lang="ko">거래는 세 단계로 시작합니다.</span></h2>
+    <ol class="steps">
+      <li data-reveal><h3><span lang="en">Get in touch</span><span lang="ko">상담 요청</span></h3><p><span lang="en">Contact us and tell us which products you use and what you need.</span><span lang="ko">연락 주시면 주로 쓰는 품목과 필요한 점을 여쭙니다.</span></p></li>
+      <li data-reveal="2"><h3><span lang="en">Document check</span><span lang="ko">서류 확인</span></h3><p><span lang="en">We confirm your business registration and institution number and register your account.</span><span lang="ko">사업자등록증과 요양기관번호 등을 확인하고 거래처로 등록합니다.</span></p></li>
+      <li data-reveal="3"><h3><span lang="en">First order</span><span lang="ko">첫 주문</span></h3><p><span lang="en">From the first order, we tell you the dispatch and delivery dates.</span><span lang="ko">첫 주문부터 출고 일정과 배송 예정일을 안내합니다.</span></p></li>
     </ol>
   </div>
 </section>
 
-<section class="block navy">
-  <div class="wrap split">
-    <h2><span lang="en">Who runs it.</span><span lang="ko">누가 운영하는가.</span></h2>
-    <div class="prose">
-      <p lang="en">Huguenot Healthcare is a new wholesaler, run by people who have worked with psychiatric medicines for years. One of our founders spent <strong>13 years in CNS pharmaceutical sales</strong> at a global drug company, working with psychiatrists in hospitals and private practice.</p>
-      <p lang="ko">위그노 헬스케어는 신규 도매상이지만, 운영진은 정신건강의학과 의약품 분야에서 오래 일해 왔습니다. 공동 운영진 중 한 명은 글로벌 제약사에서 <strong>13년간 CNS 의약품 영업</strong>을 하며 종합병원과 개원가의 정신건강의학과 의료진과 일했습니다.</p>
-      <p lang="en">Wholesale operations staff run ordering, stock and settlement, along with the reports the law requires: supply reports to KPIS and controlled-substance reports to NIMS.</p>
-      <p lang="ko">주문, 재고, 정산과 법정 보고(KPIS 의약품 공급내역 보고, NIMS 마약류 보고)는 도매 운영 전문 인력이 맡습니다.</p>
-      <p style="margin-top:1.75rem"><a class="link-arrow" href="/about"><span lang="en">About us</span><span lang="ko">회사 소개</span></a></p>
+<section class="chapter faq" id="faq">
+  <div class="wrap grid">
+    <div>
+      <p class="eyebrow" data-reveal><span lang="en">FAQ</span><span lang="ko">자주 묻는 질문</span></p>
+      <h2 data-reveal="2"><span lang="en">Questions doctors ask us.</span><span lang="ko">원장님들이<br>자주 묻는 것들.</span></h2>
+    </div>
+    <div data-reveal="2">
+        <details open><summary><span lang="en">What do we need to open an account?</span><span lang="ko">거래를 시작하려면 무엇이 필요한가요?</span></summary><p><span lang="en">We check the required documents, such as your business registration and healthcare institution number, and then register your clinic as an account.</span><span lang="ko">사업자등록증과 요양기관번호 등 필수 서류를 확인한 뒤 거래처로 등록합니다.</span></p></details>
+        <details><summary><span lang="en">Do you supply psychotropic medicines?</span><span lang="ko">향정신성의약품도 공급하나요?</span></summary><p><span lang="en">Yes. We handle them under the relevant laws and report receipts and dispatches to the Narcotics Information Management System (NIMS).</span><span lang="ko">네. 관련 법령에 따라 취급하며, 입고와 출고 내역을 마약류통합관리시스템(NIMS)에 보고합니다.</span></p></details>
+        <details><summary><span lang="en">What happens if something I ordered is out of stock?</span><span lang="ko">주문한 약이 품절되면 어떻게 되나요?</span></summary><p><span lang="en">We tell you before dispatch, send what is in stock and ship the rest as soon as it arrives. If needed, we look at alternatives and supply options with you.</span><span lang="ko">출고 전에 먼저 알려 드리고, 있는 수량부터 보낸 뒤 나머지는 입고되는 대로 보냅니다. 필요하면 대체품과 공급 방안을 함께 검토합니다.</span></p></details>
+        <details><summary><span lang="en">Can you deliver urgently?</span><span lang="ko">급하게 필요한 약도 받을 수 있나요?</span></summary><p><span lang="en">Yes. Urgent orders go by direct or courier delivery.</span><span lang="ko">네. 긴급 주문은 직배송이나 퀵배송으로 보냅니다.</span></p></details>
+        <details><summary><span lang="en">How do refrigerated medicines arrive?</span><span lang="ko">냉장 보관이 필요한 약은 어떻게 오나요?</span></summary><p><span lang="en">By cold-chain delivery that keeps them at the required temperature.</span><span lang="ko">콜드체인 배송으로 지정 온도를 유지해 보냅니다.</span></p></details>
+        <details><summary><span lang="en">I am preparing to open a clinic. Can we talk before opening?</span><span lang="ko">개원을 준비 중인데, 미리 상의할 수 있나요?</span></summary><p><span lang="en">Yes. We can plan the products you will need and your first supply date around your opening schedule.</span><span lang="ko">네. 개원 일정에 맞춰 필요한 품목과 첫 공급 일정을 미리 상의할 수 있습니다.</span></p></details>
+        <details><summary><span lang="en">Do you sell to patients?</span><span lang="ko">환자에게 직접 판매하나요?</span></summary><p><span lang="en">No. We supply only licensed healthcare institutions, pharmacies and wholesalers.</span><span lang="ko">아니요. 적법한 의료기관, 약국, 도매 거래처에만 공급합니다.</span></p></details>
     </div>
   </div>
 </section>
 
-<section class="block" style="padding-block:0">
-  <div class="wrap closing">
-    <p><span lang="en">Run a psychiatric clinic, hospital or pharmacy? Talk to us about supply.</span><span lang="ko">병·의원이나 약국의 의약품 공급을 상의하고 싶으시면 연락 주세요.</span></p>
-    <a class="btn btn-navy" href="/contact"><span lang="en">Contact us</span><span lang="ko">문의하기</span></a>
+<section class="final">
+  <svg class="mark-bg" viewBox="0 0 297 477" aria-hidden="true"><path d="M144.8,449.48c-.12.81-2.08,10.54-2.39,9.84-.38-.88-2.29-8.17-2.35-9.3l-.72-12.14-.83-49.26c-.26-15.53-.45-29.81-.47-46.21l-11.78-1.79c-16.47-2.51-31.98-7.72-44.96-17.8-16.02-12.44-24.26-31.37-22.03-51.4,4.25-38.2,38.59-58.78,75.74-55.12.51-20.67-1.57-39.99-1.12-59.91-20.97-19.75-39.75-43.91-36.73-73.36,1.83-17.84,9.14-33.91,20.01-47.81,4.53-5.78,9.26-11.58,16.97-13.09,2.86-.17,7.05,3.35,9.17,5.54,11.47,11.83,19.01,26.69,20.65,43.23,1.97,19.88-10.2,32.87-10.61,38.88l-1.09,16.25c-.62,9.22-.27,18.43-.17,27.5,14.53,10.22,28.57,19.26,41.51,30.86,6.22,5.57,11.81,11.39,17.57,17.48,6.42,6.79,11.54,14.55,16.11,22.83,17.8,32.22,10.62,73.87-18.55,96.16-17.51,13.38-38.54,19.54-60.55,20.9l-.98,9.32-.7,46.52-1.33,46.37-.39,5.53ZM144.33,77.9c7.79,1.55,9.36,13.82,8.86,24.58,10.6-18.54,3.24-43.63-11.41-59.22-3.8-4.05-8.94-8.31-14.75-8.04-13.67.63-35.05,41.72-14.69,77.42,5.56,9.74,12.47,17.68,20.51,25.69.16-9.29.4-17.48-.18-26.23l-.73-11.13c-.79-11.97,3.32-24.88,12.39-23.07ZM147.03,112.21l-1.56-8.71c-.21-1.2-3.37-3.34-3.97-2.31-.99,1.71-2.52,5.16-2.51,6.8l.11,16.19c3.33-3.44,6.31-6.74,7.92-11.97ZM143.44,129.46c1.9-4.6,2.56-6.3,3.48-10.74l-7.13,7.84,3.65,2.9ZM149.14,251.61l-.62,46.92-.54,34.63c38.32-2.45,61.29-29.04,64.67-66.67,1.93-21.51-9.72-43.8-24.17-60.05-6.73-7.57-13.61-14.95-21.35-21.44l-15.87-13.3-.74,27.85c-.18,6.8-.55,13.29-.45,20.49,17.58,7.95,30.85,23.35,32.85,42.83,1.74,16.96-6.38,34.42-22.01,41.33,13.95-13.72,17.09-31.22,9.96-48.97-4.86-8.23-12.05-14.4-20.68-18.64l-1.04,15.01ZM137.01,333.08l-.53-47.49-.67-44.54-1.03-8.08c-17.7-.93-32.03,2.39-43.57,16.38-8.01,9.72-10.37,22.54-8.77,35.07,3.63,28.34,26.23,47.03,54.56,48.65Z"/></svg>
+  <div class="wrap">
+    <h2 data-reveal><span lang="en">Talk to us about your supply.</span><span lang="ko">의약품 공급,<br>위그노와 상의해 보세요.</span></h2>
+    <p data-reveal="2"><span lang="en">Whether you are preparing to open or reviewing your current supplier, we would like to hear from you.</span><span lang="ko">개원을 준비 중이시거나 지금의 공급처를 다시 보고 계시다면 연락 주세요.</span></p>
+    <a class="btn btn-cream" data-reveal="3" href="/contact"><span lang="en">Talk to us about supply</span><span lang="ko">공급 상담 요청</span> <span class="arr">&rarr;</span></a>
   </div>
 </section>
 
