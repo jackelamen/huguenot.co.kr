@@ -103,10 +103,11 @@ html[data-lang="ko"] body [lang="en"], html[data-lang="en"] body [lang="ko"] { d
 .draw path, .draw line, .draw rect, .draw circle, .draw polyline { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 /* Drawing runs as a keyframe animation each time a scene turns on or a figure scrolls into view.
    The resting state is fully drawn, so nothing is lost if animation does not run. */
-.js .draw [pathLength] { stroke-dasharray: 1; stroke-dashoffset: 0; }
-.js .draw-on-view:not(.in) .draw [pathLength], .js .draw-on-view.draw:not(.in) [pathLength] { stroke-dashoffset: 1; }
-.js .in .draw [pathLength], .js .draw.in [pathLength], .js .on .draw [pathLength] { animation: dash 1.6s var(--ease) both; }
-@keyframes dash { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.js .draw-on-view:not(.in) .draw, .js .draw-on-view.draw:not(.in) { opacity: 0; }
+.js .draw-on-view .draw, .js .draw-on-view.draw { transition: opacity .4s; }
+.js .in .draw [pathLength], .js .draw.in [pathLength], .js .on .draw [pathLength] { animation: dash 1.6s var(--ease) backwards; }
+@keyframes dash { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+/* Lines are plain solid strokes at rest; the dash trick only exists while the animation runs. */
 
 /* ---------------- HERO ---------------- */
 .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; color: var(--cream); background: var(--abyss); overflow: hidden; isolation: isolate; }
@@ -290,9 +291,8 @@ html[data-lang="ko"] .page-hero h1 { letter-spacing: -.045em; line-height: 1.22;
 .cold-fig svg { width: 100%; height: auto; }
 .cold-fig text { fill: var(--cream-mute); stroke: none; font-family: var(--body); font-size: 12px; }
 .cold-fig .band { fill: rgba(243, 239, 230, .08); stroke: none; }
-.cold-fig .temp { stroke-dasharray: 1; }
-.js .cold-fig:not(.in) .temp { stroke-dashoffset: 1; }
-.js .cold-fig.in .temp { animation: dash 2.6s var(--ease) .3s both; }
+.js .cold-fig:not(.in) .temp { opacity: 0; }
+.js .cold-fig.in .temp { animation: dash 2.6s var(--ease) .3s backwards; }
 .cold-fig .temp { stroke: var(--glow); stroke-width: 2.2; fill: none; }
 @media (max-width: 880px) { .cold { grid-template-columns: 1fr; } }
 
@@ -386,7 +386,7 @@ html[data-lang="ko"] .op-svg text[lang="en"], html[data-lang="en"] .op-svg text[
 .op-svg .L { opacity: 0; transition: opacity .6s var(--ease); }
 .op-fig.s1 .L1, .op-fig.s2 .L2, .op-fig.s3 .L3, .op-fig.s4 .L4, .op-fig.s5 .L5, .op-fig.s6 .L6 { opacity: 1; }
 .js .op-fig.s1 .L1 [pathLength], .js .op-fig.s2 .L2 [pathLength], .js .op-fig.s3 .L3 [pathLength],
-.js .op-fig.s4 .L4 [pathLength], .js .op-fig.s5 .L5 [pathLength], .js .op-fig.s6 .L6 [pathLength] { animation: dash 1.5s var(--ease) both; }
+.js .op-fig.s4 .L4 [pathLength], .js .op-fig.s5 .L5 [pathLength], .js .op-fig.s6 .L6 [pathLength] { animation: dash 1.5s var(--ease) backwards; }
 .op-svg .soft[pathLength] { stroke-dasharray: 3 7; animation: none !important; }
 .op-svg .plot[pathLength] { stroke-dasharray: 6 6; animation: none !important; }
 .op-svg .pin { transition: opacity .6s, transform .8s var(--ease); }
