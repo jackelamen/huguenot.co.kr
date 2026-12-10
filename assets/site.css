@@ -9,7 +9,7 @@
               --cream      brand cream; type, logo and line art ON navy only
               --glow       highlight on navy: the moving parcel, active steps (a lighter cream)
               --paper / --mist / --ink / --ink-mute / --line   neutrals for light chapters
-              --flag       functional: preview bar and placeholders only. Remove before launch.
+              --flag       functional: reserved for placeholders (none on the live site).
    Motion     Text and line art fade/draw in once as they enter. Three explanatory scroll
               sequences on the home page: the statement, the "what we do" chapters and the
               order route. All respect prefers-reduced-motion.
@@ -481,3 +481,8 @@ html[data-lang="ko"] .op-h { letter-spacing: -.035em; }
 }
 .op-ghost text { display: none; }
 .op-ghost { opacity: .12; }
+.footer-bottom .portal { color: var(--cream-mute); text-decoration: none; border-bottom: 1px solid var(--cream-dim); padding-bottom: 1px; transition: color .25s, border-color .25s; }
+.footer-bottom .portal:hover { color: var(--cream); border-color: var(--cream); }
+.contact-box { border: 1px solid var(--line); border-radius: 16px; padding: 1.6rem 1.8rem; background: var(--mist); }
+.contact-box p { margin-top: .6rem; color: var(--ink-mute); }
+.contact-box { align-self: start; }
