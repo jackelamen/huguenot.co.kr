@@ -88,13 +88,16 @@
     var scenes = document.querySelectorAll('.stage .scene');
     var counter = document.querySelector('.stage .count');
     var chaps = document.querySelectorAll('.chap');
+    var stageEl = document.querySelector('.stage');
     var activeChap = -1;
     function pickChapter(vh) {
       if (!chaps.length) return;
+      var ref = vh / 2;
+      if (window.innerWidth <= 880 && stageEl) ref = (Math.max(stageEl.getBoundingClientRect().bottom, 0) + vh) / 2;
       var best = 0, bestD = Infinity;
       chaps.forEach(function (c, i) {
         var r = c.getBoundingClientRect();
-        var d = Math.abs(r.top + r.height / 2 - vh / 2);
+        var d = Math.abs(r.top + r.height / 2 - ref);
         if (d < bestD) { bestD = d; best = i; }
       });
       if (best === activeChap) return;
@@ -135,7 +138,9 @@
         }
         if (sec.classList.contains('route')) {
           var lis = sec.querySelectorAll('.nodes li');
-          lis.forEach(function (li, i) { li.classList.toggle('done', reduce || p >= i / (lis.length - 1) - 0.001); });
+          var last = -1;
+          lis.forEach(function (li, i) { var on = reduce || p >= i / (lis.length - 1) - 0.001; li.classList.toggle('done', on); if (on) last = i; });
+          lis.forEach(function (li, i) { li.classList.toggle('cur', i === last); });
         }
       });
     };
