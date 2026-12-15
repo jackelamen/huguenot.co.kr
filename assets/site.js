@@ -80,9 +80,19 @@
     document.querySelectorAll('[data-count]').forEach(function (el) { cio.observe(el); });
 
     // Split statement paragraphs into words
-    document.querySelectorAll('.statement p.big').forEach(function (p) {
-      p.innerHTML = p.textContent.trim().split(/\s+/).map(function (w) { return '<span class="w">' + w + '</span>'; }).join(' ');
-    });
+    // Keeps <br> and the highlighted lead line (.hl) intact
+    function splitWords(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var words = n.textContent.split(/\s+/).filter(Boolean);
+          if (!words.length) return;
+          var span = document.createElement('span');
+          span.innerHTML = words.map(function (w) { return '<span class="w">' + w + '</span>'; }).join(' ');
+          node.replaceChild(span, n);
+        } else if (n.nodeType === 1 && n.nodeName !== 'BR') splitWords(n);
+      });
+    }
+    document.querySelectorAll('.statement p.big').forEach(splitWords);
 
     // "What we do" chapters drive the sticky stage
     var scenes = document.querySelectorAll('.stage .scene');
